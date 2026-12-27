@@ -1,0 +1,7 @@
+pycache/
+.venv/
+.env
+artifacts/
+*.safetensors
+.bin
+checkpoint-/
