@@ -1,7 +1,7 @@
 transformers==4.51.3
 peft==0.15.2
 accelerate==1.6.0
-bitsandbytes==0.45.5
+bitsandbytes>=0.48.0
 datasets==3.5.0
 fastapi==0.115.12
 uvicorn==0.34.2

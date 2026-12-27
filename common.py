@@ -15,7 +15,7 @@ def get_tokenizer(path=MODEL_ID):
 def load_base():
     if not torch.cuda.is_available():
         raise RuntimeError("This project requires a CUDA GPU for 4-bit loading.")
-    dtype = torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16
+    dtype = torch.float16 if torch.cuda.is_bf16_supported() else torch.float16
     quant = BitsAndBytesConfig(
         load_in_4bit=True,
         bnb_4bit_quant_type="nf4",
