@@ -4,6 +4,13 @@ from prepare_data import SYSTEM
 from pathlib import Path
 from huggingface_hub import snapshot_download
 
+adapter = "artifacts/adapter"
+
+if not Path(adapter).is_dir():
+    adapter = snapshot_download(
+        repo_id="whosaiman/OpsMind-DevOps-LLM"
+    )
+
 def load_assistant():
     adapter = "artifacts/adapter"
     tokenizer = get_tokenizer(adapter)
