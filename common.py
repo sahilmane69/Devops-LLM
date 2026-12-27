@@ -13,6 +13,37 @@ def get_tokenizer(path=MODEL_ID):
     return tokenizer
 
 def load_base():
+
+    if torch.cuda.is_available():
+        quant = BitsAndBytesConfig(
+            load_in_4bit=True,
+            bnb_4bit_quant_type="nf4",
+            bnb_4bit_use_double_quant=True,
+            bnb_4bit_compute_dtype=torch.float16,
+        )
+
+        return AutoModelForCausalLM.from_pretrained(
+            MODEL_ID,
+            quantization_config=quant,
+            torch_dtype=torch.float16,
+            device_map={"": 0},
+            attn_implementation="eager",
+        )
+
+    device = "mps" if torch.backends.mps.is_available() else "cpu"
+
+    dtype = torch.float16 if device == "mps" else torch.float32
+
+    print(f"Using device: {device}")
+
+    model = AutoModelForCausalLM.from_pretrained(
+        MODEL_ID,
+        torch_dtype=dtype,
+        attn_implementation="eager",
+    )
+
+    return model.to(device)
+
     if not torch.cuda.is_available():
         raise RuntimeError("This project requires a CUDA GPU for 4-bit loading.")
     dtype = torch.float16 if torch.cuda.is_bf16_supported() else torch.float16
